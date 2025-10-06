@@ -1,0 +1,84 @@
+### Schema Validation Tests - Compare Basic vs Enhanced Validators
+
+### Test the validator directly first
+GET http://localhost:3000/test-validator
+
+### Test Apple website with Basic Adobe Validator
+POST http://localhost:3000/validate-schema
+Content-Type: application/json
+
+{
+  "url": "https://www.apple.com/"
+}
+
+### Test Apple website with Enhanced Validator (extracts all schemas)
+POST http://localhost:3000/validate-schema-org
+Content-Type: application/json
+
+{
+  "url": "https://www.apple.com/"
+}
+
+### Test Google website with Basic Validator
+POST http://localhost:3000/validate-schema
+Content-Type: application/json
+
+{
+  "url": "https://www.google.com/"
+}
+
+### Test Google website with Enhanced Validator
+POST http://localhost:3000/validate-schema-org
+Content-Type: application/json
+
+{
+  "url": "https://www.google.com/"
+}
+
+### Test Microsoft website with Basic Validator
+POST http://localhost:3000/validate-schema
+Content-Type: application/json
+
+{
+  "url": "https://www.microsoft.com/"
+}
+
+### Test Microsoft website with Enhanced Validator
+POST http://localhost:3000/validate-schema-org
+Content-Type: application/json
+
+{
+  "url": "https://www.microsoft.com/"
+}
+
+### Test Schema.org itself with Basic Validator
+POST http://localhost:3000/validate-schema
+Content-Type: application/json
+
+{
+  "url": "https://schema.org/"
+}
+
+### Test Schema.org itself with Enhanced Validator
+POST http://localhost:3000/validate-schema-org
+Content-Type: application/json
+
+{
+  "url": "https://schema.org/"
+}
+
+### Test with an invalid URL (Basic Validator)
+POST http://localhost:3000/validate-schema
+Content-Type: application/json
+
+{
+  "url": "https://this-domain-does-not-exist-12345.com/"
+}
+
+### Test with an invalid URL (Enhanced Validator)
+POST http://localhost:3000/validate-schema-org
+Content-Type: application/json
+
+{
+  "url": "https://this-domain-does-not-exist-12345.com/"
+}
